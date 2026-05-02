@@ -1,17 +1,416 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import WaveformBg from "../components/WaveformBg";
+import BounceTitle from "../components/BounceTitle";
+import VinylDisc from "../components/VinylDisc";
+import Equalizer from "../components/Equalizer";
+import AlbumCarousel from "../components/AlbumCarousel";
+import FloatingNotes from "../components/FloatingNotes";
 
+const features = [
+  {
+    num: "01",
+    title: "Adaptive Mastering",
+    body: "Real-time EQ that learns the room you're in. Subway tunnel, studio booth, kitchen at 6am — every transient stays intact.",
+  },
+  {
+    num: "02",
+    title: "Spatial Audio Engine",
+    body: "Stages of three hundred sixty degrees from the same headphones you already own. No new hardware. No latency tax.",
+  },
+  {
+    num: "03",
+    title: "Lossless, Everywhere",
+    body: "24-bit FLAC across phone, laptop, car. Metadata stays embedded; your library survives every device migration.",
+  },
+  {
+    num: "04",
+    title: "Crate Digger AI",
+    body: "Discovery that reads the room and your mood, never repeats itself, and surfaces B-sides you'd otherwise miss.",
+  },
+  {
+    num: "05",
+    title: "Producer Notes",
+    body: "Tap any track to read the mixing decisions in the artist's own words. Hear what they were aiming for, then hear it.",
+  },
+  {
+    num: "06",
+    title: "Offline Vault",
+    body: "A library that never asks for signal. Studio-grade caching so your favorites still play at 35,000 feet.",
+  },
+];
+
+const testimonials = [
+  {
+    quote: "Honestly, my AirPods feel like a different product now. Whatever PULSE is doing on the back end, it just lets the music sit where it should.",
+    name: "Aoife Sullivan",
+    role: "Designer · Dublin",
+  },
+  {
+    quote: "First app that doesn't infantilize my taste. The recommendations are weirder, in a good way.",
+    name: "Devon Park",
+    role: "DJ · LA",
+  },
+  {
+    quote: "I dropped three other services the week I switched. Spatial mixes for old jazz records are wild.",
+    name: "Yuto Kishi",
+    role: "Engineer · Tokyo",
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <FloatingNotes client:load />
+
+  {/* ----- HEADER ----- */}
+  <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-bg-dark/40 border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 group">
+        <span class="relative inline-flex">
+          <span class="w-2 h-2 rounded-full bg-pink-neon animate-pulse"></span>
+          <span class="absolute inset-0 w-2 h-2 rounded-full bg-pink-neon blur-md opacity-80"></span>
+        </span>
+        <span class="font-heading font-extrabold tracking-[-0.04em] text-cream text-xl">PULSE</span>
+        <span class="hidden md:inline font-body text-[10px] uppercase tracking-[0.32em] text-cream/45 ml-2">
+          ON AIR · 24/7
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 font-body text-xs uppercase tracking-[0.28em] text-cream/70">
+        <a href="#features" class="hover:text-pink-neon transition">Sounds</a>
+        <a href="#format" class="hover:text-pink-neon transition">Format</a>
+        <a href="#catalog" class="hover:text-pink-neon transition">Catalog</a>
+        <a href="#listeners" class="hover:text-pink-neon transition">Listeners</a>
+      </nav>
+
+      <a
+        href="#try"
+        class="font-body text-xs uppercase tracking-[0.28em] px-4 py-2 rounded-full border border-pink-neon/60 text-pink-neon hover:bg-pink-neon hover:text-bg-deeper transition"
+      >
+        Try Free
+      </a>
+    </div>
+  </header>
+
+  {/* ----- HERO ----- */}
+  <section class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-24 pb-16 px-6">
+    <WaveformBg client:load />
+
+    <div class="absolute top-24 left-1/2 -translate-x-1/2 font-body text-[10px] tracking-[0.4em] uppercase text-cream/40 whitespace-nowrap">
+      SIDE A · TRACK 01 · 03:42 / 04:18 · 192kHz / 24bit
+    </div>
+
+    <div class="relative z-10 max-w-5xl">
+      <BounceTitle client:load />
+    </div>
+
+    <div class="relative z-10 mt-14 flex flex-col sm:flex-row gap-4 items-center">
+      <a
+        href="#try"
+        class="group relative font-body text-xs uppercase tracking-[0.32em] px-7 py-4 bg-pink-neon text-bg-deeper rounded-full font-semibold overflow-hidden"
+        style="box-shadow: 0 0 32px rgba(255,0,110,0.55);"
+      >
+        <span class="relative z-10">Try PULSE Free →</span>
+      </a>
+      <a
+        href="#features"
+        class="font-body text-xs uppercase tracking-[0.32em] px-7 py-4 rounded-full border border-cream/20 text-cream/85 hover:border-cream/60 transition"
+      >
+        Hear a Sample
+      </a>
+    </div>
+
+    <div class="absolute bottom-8 left-6 right-6 flex items-center justify-between font-body text-[10px] tracking-[0.3em] uppercase text-cream/40 z-10">
+      <span class="hidden md:inline">01 — Hero</span>
+      <span class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-acid"></span>
+        Now playing — Lyra Voss / Midnight Oscillator
+      </span>
+      <span class="hidden md:inline">↓ Scroll</span>
+    </div>
+  </section>
+
+  {/* ----- MARQUEE STRIP ----- */}
+  <div class="border-y border-white/10 bg-bg-deeper/60 backdrop-blur-sm overflow-hidden py-5">
+    <div
+      class="flex gap-12 whitespace-nowrap font-heading font-extrabold uppercase text-3xl md:text-5xl text-cream/15 tracking-tight will-change-transform"
+      style="animation: var(--animate-marquee-slow);"
+    >
+      <span>FEEL THE RHYTHM ✦ FEEL THE FREQUENCY ✦ FEEL EVERYTHING ✦ FEEL THE RHYTHM ✦ FEEL THE FREQUENCY ✦ FEEL EVERYTHING ✦</span>
+      <span aria-hidden>FEEL THE RHYTHM ✦ FEEL THE FREQUENCY ✦ FEEL EVERYTHING ✦ FEEL THE RHYTHM ✦ FEEL THE FREQUENCY ✦ FEEL EVERYTHING ✦</span>
+    </div>
+  </div>
+
+  {/* ----- FEATURES ----- */}
+  <section id="features" class="relative py-32 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-end justify-between mb-16 flex-wrap gap-6">
+        <div>
+          <div class="font-body text-[10px] tracking-[0.4em] uppercase text-cream/45 mb-4">Section 02 — Features</div>
+          <h2 class="font-heading font-extrabold text-5xl md:text-7xl uppercase tracking-[-0.04em] leading-[0.9]">
+            What's <span class="text-pink-neon">inside</span><br />the box.
+          </h2>
+        </div>
+        <p class="max-w-sm text-cream/65 text-sm leading-relaxed">
+          Six things we built because nobody else would. Each one is on by default — toggle the rest in settings, or never.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {features.map((f) => (
+          <article class="group relative backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-8 hover:border-pink-neon/40 transition-colors">
+            <div class="flex items-center gap-3 mb-8">
+              <span class="font-body text-[10px] tracking-[0.32em] text-pink-neon">{f.num} / 06</span>
+              <span class="h-px flex-1 bg-cream/15"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-pink-neon group-hover:shadow-[0_0_12px_var(--color-pink-neon)] transition" />
+            </div>
+            <h3 class="font-heading font-bold text-2xl md:text-3xl mb-4 text-cream tracking-tight">{f.title}</h3>
+            <p class="text-cream/65 text-sm leading-relaxed">{f.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* ----- FORMAT (vinyl) ----- */}
+  <section id="format" class="relative py-32 px-6 overflow-hidden">
+    <div
+      aria-hidden
+      class="absolute inset-0 pointer-events-none"
+      style="background: radial-gradient(circle at 50% 50%, rgba(131,56,236,0.18), transparent 60%);"
+    ></div>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center relative">
+      <div>
+        <div class="font-body text-[10px] tracking-[0.4em] uppercase text-cream/45 mb-4">Section 03 — Format</div>
+        <h2 class="font-heading font-extrabold text-5xl md:text-7xl uppercase tracking-[-0.04em] leading-[0.9] mb-8">
+          The format<br />
+          <span class="text-purple-neon">refused</span><br />
+          to die.
+        </h2>
+        <p class="text-cream/70 text-base leading-relaxed max-w-md mb-8">
+          We engineered PULSE around the way people actually listen — sides, sequences, surface noise on purpose.
+          A spinning disc, a needle dropping, a track that ends because it's supposed to. Streaming finally with shape.
+        </p>
+        <div class="grid grid-cols-3 gap-6 max-w-md font-body">
+          <div>
+            <div class="text-3xl font-heading font-extrabold text-pink-neon">192</div>
+            <div class="text-[10px] uppercase tracking-[0.3em] text-cream/55 mt-1">kHz Sample</div>
+          </div>
+          <div>
+            <div class="text-3xl font-heading font-extrabold text-blue-accent">24</div>
+            <div class="text-[10px] uppercase tracking-[0.3em] text-cream/55 mt-1">Bit Depth</div>
+          </div>
+          <div>
+            <div class="text-3xl font-heading font-extrabold text-acid">0</div>
+            <div class="text-[10px] uppercase tracking-[0.3em] text-cream/55 mt-1">Compression</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <VinylDisc client:visible />
+      </div>
+    </div>
+  </section>
+
+  {/* ----- VISUALIZER ----- */}
+  <section id="visualizer" class="relative py-32 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <div class="font-body text-[10px] tracking-[0.4em] uppercase text-cream/45 mb-4">Section 04 — Visualizer</div>
+        <h2 class="font-heading font-extrabold text-5xl md:text-7xl uppercase tracking-[-0.04em] leading-[0.9]">
+          Hear it <span class="text-blue-accent">move.</span>
+        </h2>
+      </div>
+
+      <div class="backdrop-blur-xl bg-white/5 border border-white/10 rounded-3xl p-8 md:p-14 relative overflow-hidden">
+        <div
+          aria-hidden
+          class="absolute inset-x-0 h-24 bg-gradient-to-b from-pink-neon/10 to-transparent pointer-events-none"
+          style="animation: var(--animate-scanline);"
+        ></div>
+
+        <div class="flex flex-wrap justify-between gap-4 mb-10 font-body text-[10px] tracking-[0.32em] uppercase text-cream/55">
+          <span class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-pink-neon animate-pulse"></span>
+            Now Sampling — TANGENT / "Bitter Sweet System"
+          </span>
+          <span>BPM 124 · KEY F♯ MIN · −7.2 LUFS</span>
+        </div>
+
+        <Equalizer client:visible />
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 pt-8 border-t border-white/10 font-body">
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.3em] text-cream/45">Sub</div>
+            <div class="text-2xl font-heading font-bold text-acid mt-1">−2 dB</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.3em] text-cream/45">Low-Mid</div>
+            <div class="text-2xl font-heading font-bold text-acid mt-1">+1 dB</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.3em] text-cream/45">High-Mid</div>
+            <div class="text-2xl font-heading font-bold text-blue-accent mt-1">+3 dB</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-[0.3em] text-cream/45">Air</div>
+            <div class="text-2xl font-heading font-bold text-pink-neon mt-1">+5 dB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ----- ALBUMS ----- */}
+  <section id="catalog" class="relative py-32">
+    <div class="max-w-6xl mx-auto px-6 mb-16">
+      <div class="flex items-end justify-between flex-wrap gap-6">
+        <div>
+          <div class="font-body text-[10px] tracking-[0.4em] uppercase text-cream/45 mb-4">Section 05 — Catalog</div>
+          <h2 class="font-heading font-extrabold text-5xl md:text-7xl uppercase tracking-[-0.04em] leading-[0.9]">
+            10 million<br />
+            <span class="text-acid">deep cuts.</span>
+          </h2>
+        </div>
+        <p class="max-w-sm text-cream/65 text-sm leading-relaxed">
+          Hover any cover to slow the carriage and lift the sleeve. Every one is mastered, tagged, and producer-noted.
+        </p>
+      </div>
+    </div>
+
+    <AlbumCarousel client:visible />
+
+    <div class="max-w-6xl mx-auto px-6 mt-10 font-body text-[10px] tracking-[0.32em] uppercase text-cream/40 flex justify-between">
+      <span>UPDATING WEEKLY</span>
+      <span>10,442,981 RECORDS · 38,712 LABELS</span>
+    </div>
+  </section>
+
+  {/* ----- TESTIMONIALS ----- */}
+  <section id="listeners" class="relative py-32 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <div class="font-body text-[10px] tracking-[0.4em] uppercase text-cream/45 mb-4">Section 06 — Listeners</div>
+        <h2 class="font-heading font-extrabold text-5xl md:text-7xl uppercase tracking-[-0.04em] leading-[0.9]">
+          What they're<br />
+          <span class="text-pink-neon">saying.</span>
+        </h2>
+      </div>
+
+      <figure class="backdrop-blur-xl bg-white/5 border border-white/10 rounded-3xl p-10 md:p-16 mb-10 relative overflow-hidden">
+        <div
+          aria-hidden
+          class="absolute -top-12 -left-6 font-heading text-[10rem] md:text-[16rem] leading-none text-pink-neon/20 select-none"
+        >
+          "
+        </div>
+        <blockquote class="relative font-heading font-bold text-3xl md:text-5xl leading-tight text-cream max-w-3xl">
+          PULSE is the first app where I can hear what my mastering engineer hears. The room correction alone is worth the subscription twice over.
+        </blockquote>
+        <figcaption class="relative mt-10 flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-full"
+            style="background: linear-gradient(135deg, #ff006e, #8338ec);"
+          ></div>
+          <div>
+            <div class="font-body text-sm uppercase tracking-[0.22em] text-cream">Marcus Liang</div>
+            <div class="font-body text-[10px] text-cream/55 uppercase tracking-[0.32em] mt-1">
+              Producer · Halftone Records
+            </div>
+          </div>
+        </figcaption>
+      </figure>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {testimonials.map((t, i) => (
+          <figure class="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-8 flex flex-col justify-between min-h-[16rem]">
+            <blockquote class="font-body text-cream/85 text-sm leading-relaxed">"{t.quote}"</blockquote>
+            <figcaption class="mt-8 flex items-center gap-3">
+              <div
+                class="w-8 h-8 rounded-full"
+                style={`background: linear-gradient(135deg, ${["#ff006e","#3a86ff","#c6ff3d"][i % 3]}, #8338ec);`}
+              ></div>
+              <div>
+                <div class="font-body text-xs uppercase tracking-[0.22em] text-cream">{t.name}</div>
+                <div class="font-body text-[10px] text-cream/50 uppercase tracking-[0.3em] mt-1">{t.role}</div>
+              </div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* ----- CTA ----- */}
+  <section id="try" class="relative py-32 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-heading font-extrabold text-5xl md:text-8xl uppercase tracking-[-0.05em] leading-[0.85] mb-8">
+        Press <span class="text-pink-neon">play.</span>
+      </h2>
+      <p class="text-cream/70 text-base md:text-lg max-w-xl mx-auto mb-10">
+        Thirty days on the house. Cancel from a swipe. Keep your library either way.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="#"
+          class="font-body text-xs uppercase tracking-[0.32em] px-8 py-4 bg-pink-neon text-bg-deeper rounded-full font-semibold"
+          style="box-shadow: 0 0 36px rgba(255,0,110,0.55);"
+        >
+          Start the Trial →
+        </a>
+        <a
+          href="#"
+          class="font-body text-xs uppercase tracking-[0.32em] px-8 py-4 rounded-full border border-cream/20 text-cream/85 hover:border-cream/60 transition"
+        >
+          Read the Manifesto
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* ----- FOOTER ----- */}
+  <footer class="relative border-t border-white/10 mt-16">
+    <div class="max-w-6xl mx-auto px-6 py-16">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-12">
+        <div class="col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-2 h-2 rounded-full bg-pink-neon"></span>
+            <span class="font-heading font-extrabold text-cream text-2xl tracking-[-0.04em]">PULSE</span>
+          </div>
+          <p class="font-body text-cream/55 text-xs leading-relaxed max-w-xs uppercase tracking-[0.18em]">
+            Built in Brooklyn. Mastered in Tokyo. Played everywhere with a pair of headphones and a heartbeat.
+          </p>
+        </div>
+
+        <div>
+          <div class="font-body text-[10px] uppercase tracking-[0.32em] text-cream/45 mb-4">Listen</div>
+          <ul class="space-y-2 font-body text-xs text-cream/80">
+            <li><a href="#" class="hover:text-pink-neon transition">iOS</a></li>
+            <li><a href="#" class="hover:text-pink-neon transition">Android</a></li>
+            <li><a href="#" class="hover:text-pink-neon transition">macOS</a></li>
+            <li><a href="#" class="hover:text-pink-neon transition">Web</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="font-body text-[10px] uppercase tracking-[0.32em] text-cream/45 mb-4">Company</div>
+          <ul class="space-y-2 font-body text-xs text-cream/80">
+            <li><a href="#" class="hover:text-pink-neon transition">Manifesto</a></li>
+            <li><a href="#" class="hover:text-pink-neon transition">Press Kit</a></li>
+            <li><a href="#" class="hover:text-pink-neon transition">Careers</a></li>
+            <li><a href="#" class="hover:text-pink-neon transition">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-8 border-t border-white/10 font-body text-[10px] uppercase tracking-[0.32em] text-cream/40">
+        <span>© 2026 PULSE Audio Inc. ·  All transmissions encrypted.</span>
+        <span class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-acid animate-pulse"></span>
+          BROADCASTING — 03:42 / 04:18
+        </span>
+      </div>
+    </div>
+  </footer>
+</BaseLayout>
